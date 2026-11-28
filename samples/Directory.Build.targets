@@ -1,0 +1,27 @@
+<Project>
+
+  <!--
+    Build-time prefill for live checks, the same mechanism Net.Agora.Android's samples use. Every
+    sample takes its credentials from entry fields, which are slow and unreliable to type into on a
+    simulator, so a build can carry them instead: set the AgoraSample* values below and the fields
+    start filled in, secrets masked.
+
+    Put them in the build's environment rather than on the command line. MSBuild reads environment
+    variables as properties, and that keeps the values out of the process list and the build log.
+
+    Nothing is set by default and no value is ever committed, so an ordinary build, CI's included,
+    carries none of this and the fields start empty. A value given to a build does end up inside
+    that .app, so never give one to a build that will leave your machine.
+
+    Only the Whiteboard sample reads these today; the others still start empty whatever is set.
+  -->
+  <ItemGroup>
+    <AssemblyMetadata Include="AgoraSample.WhiteboardAppIdentifier" Value="$(AgoraSampleWhiteboardAppIdentifier)" Condition=" '$(AgoraSampleWhiteboardAppIdentifier)' != '' " />
+    <AssemblyMetadata Include="AgoraSample.WhiteboardRegion" Value="$(AgoraSampleWhiteboardRegion)" Condition=" '$(AgoraSampleWhiteboardRegion)' != '' " />
+    <AssemblyMetadata Include="AgoraSample.WhiteboardRoomUuid" Value="$(AgoraSampleWhiteboardRoomUuid)" Condition=" '$(AgoraSampleWhiteboardRoomUuid)' != '' " />
+    <AssemblyMetadata Include="AgoraSample.WhiteboardRoomToken" Value="$(AgoraSampleWhiteboardRoomToken)" Condition=" '$(AgoraSampleWhiteboardRoomToken)' != '' " />
+
+    <Compile Include="$(MSBuildThisFileDirectory)shared/SamplePrefill.cs" Link="SamplePrefill.cs" />
+  </ItemGroup>
+
+</Project>
