@@ -31,8 +31,8 @@ Nothing that is bound changed, and no declaration was added to the binding. What
 stays unbound, as most of netless's surface does in this binding: the room initialisation progress
 callback (`onRoomInitializationProgress:` and `WhiteRoomInitializationProgressEvent`), the per-room
 `actionQueue` option on `WhiteRoomConfig`, and nineteen more Slide options on `WhiteSlideAppParams`
-with `WhiteSlideFixedFrameSize`. The two new delegate methods are optional, so existing delegate
-implementations don't need to change.
+with `WhiteSlideFixedFrameSize`. The one new delegate method, `onRoomInitializationProgress:`, is
+optional, so existing delegate implementations don't need to change.
 
 ### Build
 
