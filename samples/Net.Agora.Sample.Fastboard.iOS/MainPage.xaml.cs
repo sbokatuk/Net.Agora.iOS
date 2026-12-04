@@ -24,6 +24,13 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+
+        // The same room as the Whiteboard sample's, so the same build-time values: see
+        // samples/Directory.Build.targets. An ordinary build carries none and the fields start empty.
+        SamplePrefill.Fill(AppIdentifierEntry, "WhiteboardAppIdentifier");
+        SamplePrefill.Fill(RegionEntry, "WhiteboardRegion", secret: false);
+        SamplePrefill.Fill(RoomUuidEntry, "WhiteboardRoomUuid");
+        SamplePrefill.Fill(RoomTokenEntry, "WhiteboardRoomToken");
     }
 
     private void OnJoinClicked(object sender, EventArgs e)
