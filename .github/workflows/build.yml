@@ -78,7 +78,7 @@ jobs:
             sdk=$(dotnet --list-sdks | grep "^${major}\." | tail -1 | cut -d' ' -f1)
             ( cd "${dir}" \
               && dotnet new globaljson --sdk-version "${sdk}" --force \
-              && dotnet workload install ios )
+              && bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios )
           done
 
       - name: Cache the fetched xcframeworks
@@ -204,7 +204,7 @@ jobs:
           dotnet-version: 9.0.x
 
       - name: Install MAUI workload
-        run: dotnet workload install maui-ios
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" maui-ios
 
       - name: Download packages
         uses: actions/download-artifact@v4
@@ -291,7 +291,7 @@ jobs:
           dotnet-version: 9.0.x
 
       - name: Install MAUI workload
-        run: dotnet workload install maui-ios
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" maui-ios
 
       - name: Download packages
         uses: actions/download-artifact@v4
@@ -387,8 +387,8 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/sdk10"
           ( cd "${RUNNER_TEMP}/sdk10" \
             && dotnet new globaljson --sdk-version "$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)" --force \
-            && dotnet workload install ios )
-          dotnet workload install ios
+            && bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios )
+          bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios
 
       - name: Download packages
         uses: actions/download-artifact@v4
