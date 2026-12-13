@@ -13,7 +13,8 @@
     carries none of this and the fields start empty. A value given to a build does end up inside
     that .app, so never give one to a build that will leave your machine.
 
-    Only the Whiteboard sample reads these today; the others still start empty whatever is set.
+    Only the Whiteboard and Fastboard samples read these today, and both read the Whiteboard values:
+    a Fastboard room is a whiteboard room. The others still start empty whatever is set.
   -->
   <ItemGroup>
     <AssemblyMetadata Include="AgoraSample.WhiteboardAppIdentifier" Value="$(AgoraSampleWhiteboardAppIdentifier)" Condition=" '$(AgoraSampleWhiteboardAppIdentifier)' != '' " />

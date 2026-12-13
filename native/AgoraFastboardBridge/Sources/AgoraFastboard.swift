@@ -45,18 +45,23 @@ public final class AgoraFastboardConfiguration: NSObject {
     @objc public let roomToken: String
     @objc public let userUID: String
 
-    /// One of netless's region keys ("cn-hz", "us-sv", "sg", "in-mum", "gb-lon"), or empty for
-    /// China, which is Fastboard's own default. A string because that is what the whiteboard SDKs
-    /// take on both platforms and what the cross-platform client carries — Fastboard's Region is
-    /// an Int enum only it uses.
+    /// One of netless's region keys ("cn-hz", "us-sv", "sg", "in-mum", "eu", "gb-lon"), or empty
+    /// for China, which is Fastboard's own default. A string because that is what the whiteboard
+    /// SDKs take on both platforms and what the cross-platform client carries — Fastboard's Region
+    /// is an Int enum only it uses.
     @objc public var region: String = ""
 
     /// Fastboard's Region for this configuration's key.
+    ///
+    /// "eu" (Frankfurt) is new in Fastboard 1.4.7, and the same key as the whiteboard SDK's
+    /// WhiteRegionEU. Fastboard deprecated "gb-lon" (London) at the same time; it is still mapped,
+    /// because a room created there can only be joined from there.
     var fastRegion: Region {
         switch region {
         case "us-sv": return .US
         case "sg": return .SG
         case "in-mum": return .IN
+        case "eu": return .EU
         case "gb-lon": return .GB
         default: return .CN
         }

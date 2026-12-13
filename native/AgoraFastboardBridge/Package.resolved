@@ -14,7 +14,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/netless-io/fastboard-iOS.git",
       "state" : {
-        "revision" : "98af898354ba37986bc582ec6f30fef63d4348a0"
+        "revision" : "b473f5be160210ac43aaa8f0a7be9024fe59fffc"
       }
     },
     {
@@ -31,8 +31,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/netless-io/Whiteboard-iOS.git",
       "state" : {
-        "revision" : "d4f005ae995c22bc8e32ecf6e2f18db23d257f2e",
-        "version" : "2.16.145"
+        "revision" : "a03e5373926993f073df916abed81384cf6e7c02",
+        "version" : "2.16.153"
       }
     }
   ],
