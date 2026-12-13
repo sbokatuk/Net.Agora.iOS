@@ -48,4 +48,5 @@ AgoraInfra_iOS-1.3.16 7e02c07c2bad72033faff8519b47556cf45b8512bc070d0d103a98e73b
 git:netless-io/Whiteboard-iOS@2.16.137 682daee176e23b93dbed25ec61cc1331c4793a07
 git:netless-io/Whiteboard-iOS@2.16.147 8a8a90b74920c11c6ceb152c21ba18f78199e384
 git:netless-io/Whiteboard-iOS@2.16.150 36fdc95b5ff9c860e1e0b1572f008d13924b909d
+git:netless-io/Whiteboard-iOS@2.16.152 0fd63f045913ee0035217ecb62ea7e9fbcb2aaf8
 git:netless-io/fastboard-iOS@1.4.6 98af898354ba37986bc582ec6f30fef63d4348a0

@@ -63,7 +63,7 @@
       — they are separate repositories with separate release cadences, so unlike the RTC products
       there is no reason to expect them to meet.
     -->
-    <AgoraWhiteboardIosVersion>2.16.150</AgoraWhiteboardIosVersion>
+    <AgoraWhiteboardIosVersion>2.16.152</AgoraWhiteboardIosVersion>
     <AgoraWhiteboardBindingRevision>1</AgoraWhiteboardBindingRevision>
     <!--
       Fastboard is netless's UI layer over the Interactive Whiteboard, on its own line. Unlike every
