@@ -377,6 +377,10 @@ public static class SmokeTests
     }
 #endif
 
+    [DllImport("/usr/lib/libobjc.A.dylib")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool class_respondsToSelector(IntPtr cls, IntPtr sel);
+
     // Raw Objective-C messaging, for the flavours that have to send a selector their binding
     // deliberately does not export: the RTC pair's +getSdkVersion, and Fastboard's
     // +[WhiteSDK version], which belongs to the whiteboard library Fastboard embeds rather than to
@@ -385,9 +389,6 @@ public static class SmokeTests
     [DllImport("/usr/lib/libobjc.A.dylib")]
     private static extern IntPtr object_getClass(IntPtr obj);
 
-    [DllImport("/usr/lib/libobjc.A.dylib")]
-    [return: MarshalAs(UnmanagedType.I1)]
-    private static extern bool class_respondsToSelector(IntPtr cls, IntPtr sel);
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr IntPtr_objc_msgSend(IntPtr receiver, IntPtr selector);
@@ -599,6 +600,11 @@ public static class SmokeTests
     /// </remarks>
     private static void ReportsTheSdkVersion()
     {
+        using var config = new WhiteRoomConfig("room", "token", "binding-test");
+        config.EnableActionFrameResult = true;
+        Assert(config.EnableActionFrameResult, "the native room config rejected the frame-result opt-in");
+        Assert(class_respondsToSelector(Class.GetHandle("WhiteRoom"),
+            Selector.GetHandle("getIllusionQueueLengthWithCompletionHandler:")), "missing native upload queue query");
         var version = WhiteSDK.Version;
 
         Report($"native SDK version {version ?? "(null)"}");

@@ -53,3 +53,4 @@ git:netless-io/Whiteboard-iOS@2.16.147 8a8a90b74920c11c6ceb152c21ba18f78199e384
 git:netless-io/Whiteboard-iOS@2.16.150 36fdc95b5ff9c860e1e0b1572f008d13924b909d
 git:netless-io/Whiteboard-iOS@2.16.152 0fd63f045913ee0035217ecb62ea7e9fbcb2aaf8
 git:netless-io/fastboard-iOS@1.4.6 98af898354ba37986bc582ec6f30fef63d4348a0
+git:netless-io/Whiteboard-iOS@2.16.153 a03e5373926993f073df916abed81384cf6e7c02
