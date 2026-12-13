@@ -82,6 +82,11 @@ namespace Net.Agora.Whiteboard.iOS {
 	[BaseType (typeof (WhiteObject))]
 	[DisableDefaultCtor]
 	public interface WhiteRoomConfig {
+		[NullAllowed, Export ("actionQueue", ArgumentSemantic.Copy)]
+		NSDictionary ActionQueue { get; set; }
+		[Export ("enableActionFrameResult")]
+		bool EnableActionFrameResult { get; set; }
+
 		[Export ("initWithUUID:roomToken:uid:")]
 		NativeHandle Constructor (string uuid, string roomToken, string uid);
 
@@ -170,6 +175,9 @@ namespace Net.Agora.Whiteboard.iOS {
 	[BaseType (typeof (WhiteDisplayer))]
 	[DisableDefaultCtor]
 	public interface WhiteRoom {
+		[Export ("getIllusionQueueLengthWithCompletionHandler:")]
+		void GetIllusionQueueLength (WhiteQueueLengthHandler completionHandler);
+
 		[Export ("uuid")]
 		string Uuid { get; }
 
@@ -228,6 +236,8 @@ namespace Net.Agora.Whiteboard.iOS {
 		void Disconnect ([NullAllowed] Action completeHandler);
 	}
 
+	public delegate void WhiteQueueLengthHandler ([NullAllowed] NSNumber length, [NullAllowed] NSError error);
+
 	// The completion block on -setWritable:completionHandler: — WhiteRoom.h.
 	public delegate void WhiteWritableHandler (bool isWritable, [NullAllowed] NSError error);
 
@@ -238,12 +248,90 @@ namespace Net.Agora.Whiteboard.iOS {
 	// On failure room is nil and error is populated.
 	public delegate void WhiteJoinRoomHandler (bool success, [NullAllowed] WhiteRoom room, [NullAllowed] NSError error);
 
+	[BaseType (typeof (NSObject))]
+	[DisableDefaultCtor]
+	public interface WhiteIllusionQueuePressureEvent {
+		[Export ("status", ArgumentSemantic.Copy)]
+		string Status { get; }
+
+		[Export ("generation", ArgumentSemantic.Copy)]
+		NSNumber Generation { get; }
+
+		[Export ("length", ArgumentSemantic.Copy)]
+		NSNumber Length { get; }
+	}
+
+	[BaseType (typeof (NSObject))]
+	[DisableDefaultCtor]
+	public interface WhiteActionQueueErrorEvent {
+		[Export ("generation", ArgumentSemantic.Copy)]
+		NSNumber Generation { get; }
+
+		[Export ("reason", ArgumentSemantic.Copy)]
+		string Reason { get; }
+
+		[Export ("message", ArgumentSemantic.Copy)]
+		string Message { get; }
+
+		[NullAllowed, Export ("frameId", ArgumentSemantic.Copy)]
+		NSNumber FrameId { get; }
+
+		[NullAllowed, Export ("requiredScopeCount", ArgumentSemantic.Copy)]
+		NSNumber RequiredScopeCount { get; }
+
+		[NullAllowed, Export ("availableScopeCount", ArgumentSemantic.Copy)]
+		NSNumber AvailableScopeCount { get; }
+
+		[NullAllowed, Export ("networkState", ArgumentSemantic.Copy)]
+		string NetworkState { get; }
+	}
+
+	[BaseType (typeof (NSObject))]
+	[DisableDefaultCtor]
+	public interface WhiteActionFrameResultEvent {
+		[Export ("generation", ArgumentSemantic.Copy)]
+		NSNumber Generation { get; }
+
+		[Export ("status", ArgumentSemantic.Copy)]
+		string Status { get; }
+
+		[Export ("delivery", ArgumentSemantic.Copy)]
+		string Delivery { get; }
+
+		[Export ("timestamp", ArgumentSemantic.Copy)]
+		NSNumber Timestamp { get; }
+
+		[NullAllowed, Export ("taskId", ArgumentSemantic.Copy)]
+		NSNumber TaskId { get; }
+
+		[NullAllowed, Export ("frameId", ArgumentSemantic.Copy)]
+		NSNumber FrameId { get; }
+
+		[NullAllowed, Export ("reason", ArgumentSemantic.Copy)]
+		string Reason { get; }
+
+		[NullAllowed, Export ("networkState", ArgumentSemantic.Copy)]
+		string NetworkState { get; }
+
+		[NullAllowed, Export ("restored", ArgumentSemantic.Copy)]
+		NSNumber Restored { get; }
+	}
+
 	// WhiteRoomCallbackDelegate — WhiteRoomCallbacks.h. Every method is @optional. The undo/redo
 	// step counters, magix events and the append-frame error stay unbound.
 	[Protocol]
 	[Model]
 	[BaseType (typeof (NSObject))]
 	public interface WhiteRoomCallbackDelegate {
+		[Export ("onIllusionQueuePressure:")]
+		void OnIllusionQueuePressure (WhiteIllusionQueuePressureEvent @event);
+
+		[Export ("onActionQueueError:")]
+		void OnActionQueueError (WhiteActionQueueErrorEvent @event);
+
+		[Export ("onActionFrameResult:")]
+		void OnActionFrameResult (WhiteActionFrameResultEvent @event);
+
 		[Export ("firePhaseChanged:")]
 		void FirePhaseChanged (WhiteRoomPhase phase);
 

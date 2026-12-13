@@ -92,6 +92,7 @@ public static class SmokeTests
     [
         new("every class of the static library is registered", EveryClassIsRegistered),
         new("reports the native SDK version", ReportsTheSdkVersion),
+        new("exposes the native upload queue and frame result types", ExposesUploadQueue),
         new("the board's resource bundle reached the app bundle and loads", ResourceBundlesAreLoadable),
         new("constructs the SDK configuration and a board view", ConstructsTheClient),
     ];
@@ -377,6 +378,10 @@ public static class SmokeTests
     }
 #endif
 
+    [DllImport("/usr/lib/libobjc.A.dylib")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool class_respondsToSelector(IntPtr cls, IntPtr sel);
+
     // Raw Objective-C messaging, for the flavours that have to send a selector their binding
     // deliberately does not export: the RTC pair's +getSdkVersion, and Fastboard's
     // +[WhiteSDK version], which belongs to the whiteboard library Fastboard embeds rather than to
@@ -384,10 +389,6 @@ public static class SmokeTests
 #if !AGORA_SIGNALING && !AGORA_CHAT && !AGORA_WHITEBOARD
     [DllImport("/usr/lib/libobjc.A.dylib")]
     private static extern IntPtr object_getClass(IntPtr obj);
-
-    [DllImport("/usr/lib/libobjc.A.dylib")]
-    [return: MarshalAs(UnmanagedType.I1)]
-    private static extern bool class_respondsToSelector(IntPtr cls, IntPtr sel);
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr IntPtr_objc_msgSend(IntPtr receiver, IntPtr selector);
@@ -604,6 +605,35 @@ public static class SmokeTests
         Report($"native SDK version {version ?? "(null)"}");
 
         AssertLooksLikeAVersion(version);
+    }
+
+    private static void ExposesUploadQueue()
+    {
+        using var config = new WhiteRoomConfig("room", "token", "binding-test");
+        Assert(config.ActionQueue is null && !config.EnableActionFrameResult, "expected the default upload behaviour");
+        using var key = new NSString("fixedAllowanceMs");
+        using var zero = NSNumber.FromInt32(0);
+        using var options = NSDictionary.FromObjectAndKey(zero, key);
+        config.ActionQueue = options;
+        config.EnableActionFrameResult = true;
+        Assert(config.ActionQueue?[key] is NSNumber value && value.Int32Value == 0,
+            "the native room config lost a zero queue allowance");
+        Assert(config.EnableActionFrameResult, "the native room config rejected the frame-result opt-in");
+        config.ActionQueue = null;
+        Assert(config.ActionQueue is null, "clearing the native queue options failed");
+
+        foreach (var (type, selector) in new[]
+        {
+            (typeof(WhiteRoom), "getIllusionQueueLengthWithCompletionHandler:"),
+            (typeof(WhiteIllusionQueuePressureEvent), "length"),
+            (typeof(WhiteActionQueueErrorEvent), "requiredScopeCount"),
+            (typeof(WhiteActionFrameResultEvent), "restored"),
+        })
+        {
+            var nativeClass = Class.GetHandle(type);
+            Assert(nativeClass != IntPtr.Zero && class_respondsToSelector(nativeClass, Selector.GetHandle(selector)),
+                $"{type.Name} is missing the native selector {selector}");
+        }
     }
 
     private static void ConstructsTheClient()
