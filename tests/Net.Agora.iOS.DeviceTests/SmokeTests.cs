@@ -761,6 +761,10 @@ public static class SmokeTests
         // this suite — nothing is subscribed and nobody ever logs in.
         _delegate = new ClientDelegate();
         _client = new AgoraRtmClientKit(config, _delegate, out var error);
+        using var link = new AgoraRtmLinkStateEvent { CurrentState = AgoraRtmLinkState.Connected };
+        Assert(link.CurrentState == AgoraRtmLinkState.Connected, "RTM link-state property did not round-trip.");
+        Assert(_delegate.RespondsToSelector(new Selector("rtmKit:didReceiveLinkStateEvent:")),
+            "RTM link-state delegate selector was not registered.");
 
         Assert(
             _client.Handle != NativeHandle.Zero,
@@ -1006,7 +1010,7 @@ public static class SmokeTests
     private sealed class ClientDelegate : AgoraChatClientDelegate
     {
         public override void ConnectionStateDidChange(AgoraChatConnectionState state) =>
-            SmokeTests.Reporter($"delegate: connection {state}");
+            SmokeTests.Reporter($"delegate: connection {state.CurrentState}");
     }
 #elif AGORA_SIGNALING
     /// <summary>
@@ -1015,9 +1019,9 @@ public static class SmokeTests
     /// </summary>
     private sealed class ClientDelegate : AgoraRtmClientDelegate
     {
-        public override void ConnectionChangedToState(
-            AgoraRtmClientKit rtmKit, string channelName, AgoraRtmClientConnectionState state, nint reason) =>
-            SmokeTests.Reporter($"delegate: connection {state}");
+        public override void DidReceiveLinkStateEvent(
+            AgoraRtmClientKit rtmKit, AgoraRtmLinkStateEvent state) =>
+            SmokeTests.Reporter($"delegate: connection {state.CurrentState}");
     }
 #else
     /// <summary>

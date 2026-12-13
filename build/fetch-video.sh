@@ -18,7 +18,7 @@ set -euo pipefail
 # in the sibling Net.Agora.Android repository) are not always the same release — Agora ships the
 # two platforms on independent schedules, and the iOS pod can lag behind Maven Central by a point
 # release. Check what is actually published before bumping either pin:
-#   curl -s https://trunk.cocoapods.org/api/v1/pods/AgoraRtcEngine_iOS | python3 -m json.tool
+#   curl -s https://api.github.com/repos/AgoraIO/AgoraRtcEngine_iOS/tags | python3 -m json.tool
 
 cd "$(dirname "$0")"
 

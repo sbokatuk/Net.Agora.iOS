@@ -37,6 +37,9 @@
 # lockfiles in native/: see build/build-fastboard.sh and build/build-whiteboard.sh.
 
 AgoraRtcEngine_iOS-4.6.2 0b2ed2e11ff0e95fded906ce39b7e7870fba550485069629bada6fa93f398d1d
+AgoraRtcEngine_iOS-4.7.1 3af0072379e17d9f1e9338ee63d6b7e6d1d7da65a3464043c306647355da7a9e
+AgoraAudio_iOS-4.7.1 baa80bd00b9dddf49582393bd96cd6610823880d06dd60af5721ec0da135e801
+AgoraRtmKit-2.3.1 8b40e9352776f07a8184f1a23b85c2a160f74d85a7c5230b992f6e0ad3826fe1
 AgoraRtcEngine_iOS-4.7.0 7e4b573110c4ffd55187dc8aab62b75bae6f10bd1e9bdd150f1f7ab675e573eb
 AgoraAudio_iOS-4.6.2 b4f4f97b8ed9b45d02b0656739ec24474e934aff143119cbfc28abdcf3afb323
 AgoraAudio_iOS-4.7.0 6321903a7afe8d51b9c38ef8f26b142f55a640f1c952460d406aa2d295433d16

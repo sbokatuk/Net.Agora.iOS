@@ -15,9 +15,9 @@
 #            (for CocoaPods, the podspec's source - the same URL build/fetch-*.sh resolves)
 #
 # group	label	kind	pin	locator	confirm
-RTC	Agora RTC (Video)	cocoapods	AgoraVideoIosVersion	AgoraRtcEngine_iOS	-
-RTC	Agora RTC (Voice)	cocoapods	AgoraVoiceIosVersion	AgoraAudio_iOS	-
-Signaling	Agora Signaling (RTM)	cocoapods	AgoraSignalingIosVersion	AgoraRtm_iOS	-
+RTC	Agora RTC (Video)	github-tag	AgoraVideoIosVersion	AgoraIO/AgoraRtcEngine_iOS	https://download.agora.io/sdk/release/AgoraRtcEngine_iOS-{version}.zip
+RTC	Agora RTC (Voice)	github-tag	AgoraVoiceIosVersion	AgoraIO/AgoraAudio_iOS	https://download.agora.io/sdk/release/AgoraAudio_iOS-{version}.zip
+Signaling	Agora Signaling (RTM)	github-tag	AgoraSignalingIosVersion	AgoraIO/AgoraRtm_Apple	https://download.agora.io/rtm2/release/AgoraRtmKit.xcframework_{version}.zip
 Chat	Agora Chat	cocoapods	AgoraChatIosVersion	Agora_Chat_iOS	-
 Chat	Agora Chat Infra	cocoapods	AgoraChatInfraIosVersion	AgoraInfra_iOS	-
 Whiteboard	netless Whiteboard	cocoapods	AgoraWhiteboardIosVersion	Whiteboard	-

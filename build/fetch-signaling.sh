@@ -4,19 +4,9 @@ set -euo pipefail
 # Downloads the Agora Signaling (RTM) iOS SDK and stages the frameworks Net.Agora.Signaling.iOS
 # needs into src/Net.Agora.Signaling.iOS/lib.
 #
-# Same mechanics as fetch-video.sh: the zip behind the CocoaPods source URL, downloaded directly
-# and verified against build/checksums.txt, no CocoaPods or Ruby required. Signaling is a
-# different product from the RTC pair with its own native version line (2.2.x).
-#
-# Two archives, like fetch-chat.sh, and for a related reason. AgoraRtm_iOS does bundle its own
-# aosl.framework — but at 1.2.13, where the RTC pods bundle 1.3.16, and the older one does not
-# export aosl_ref_magic, which AgoraRtcKit resolves at load. An app that references Signaling and
-# either RTC package gets one aosl.framework in its bundle, not two, so whichever package's copy
-# the build keeps is the one both products have to run against; when that was this one, the RTC
-# engine failed to load. The bundled copy is therefore dropped on the floor and aosl comes from
-# AgoraInfra_iOS instead, which carries the RTC pods' 1.3.16 byte for byte. Verify after a bump:
-#
-#   nm -gU .../aosl.framework/aosl | grep aosl_ref_magic     # must be non-empty
+# RTM 2.3.1 is published as the AgoraRtm_Apple SwiftPM binary target. RTC and RTM share
+# one aosl.framework in the consumer app. Use the same AgoraInfra version as the RTC SDK.
+# Older explicitly pinned RTM releases use the original combined SDK archive.
 #
 # The two archives are versioned independently, so both versions are pinned in
 # Directory.Build.props and both are checksummed.
@@ -93,7 +83,11 @@ fetch_archive() {
     fi
 
     echo "Fetching $artifact $version..."
-    curl -fL -o "$WORK/$artifact.zip" "https://download.agora.io/sdk/release/$artifact-$version.zip"
+    url="https://download.agora.io/sdk/release/$artifact-$version.zip"
+    if [ "$artifact" = AgoraRtmKit ]; then
+        url="https://download.agora.io/rtm2/release/AgoraRtmKit.xcframework_${version}.zip"
+    fi
+    curl -fL -o "$WORK/$artifact.zip" "$url"
 
     actual=$(sha256_of "$WORK/$artifact.zip")
     if [ "$actual" != "$expected" ]; then
@@ -106,7 +100,11 @@ fetch_archive() {
     unzip -q "$WORK/$artifact.zip" -d "$WORK/$artifact"
 }
 
-fetch_archive AgoraRtm_iOS "$VERSION"
+case "$VERSION" in
+    2.2.*) rtm_archive=AgoraRtm_iOS ;;
+    *) rtm_archive=AgoraRtmKit ;;
+esac
+fetch_archive "$rtm_archive" "$VERSION"
 fetch_archive AgoraInfra_iOS "$INFRA_VERSION"
 
 rm -rf "$DEST"
@@ -126,7 +124,7 @@ stage() {
     cp -R "$WORK/$artifact/$framework.xcframework" "$DEST/"
 }
 
-stage AgoraRtm_iOS  AgoraRtmKit
+stage "$rtm_archive" AgoraRtmKit
 stage AgoraInfra_iOS aosl
 
 
@@ -155,7 +153,7 @@ for manifest in dest.glob("*.xcframework/Info.plist"):
     kept = []
     for library in plist["AvailableLibraries"]:
         identifier = library["LibraryIdentifier"]
-        if identifier.startswith("xros"):
+        if library["SupportedPlatform"] != "ios" or library.get("SupportedPlatformVariant") not in (None, "simulator"):
             shutil.rmtree(bundle / identifier, ignore_errors=True)
             continue
 
@@ -177,6 +175,8 @@ for manifest in dest.glob("*.xcframework/Info.plist"):
 
     with open(manifest, "wb") as f:
         plistlib.dump(plist, f)
+    if not kept:
+        raise SystemExit(f"{bundle.name}: no iOS slices")
     print(f"{bundle.name}: kept {', '.join(l['LibraryIdentifier'] for l in kept)}")
 PYEOF
 
@@ -200,5 +200,3 @@ for binary in "$DEST"/aosl.xcframework/*/aosl.framework/aosl; do
 done
 
 echo "Staged $(ls "$DEST" | wc -l | tr -d ' ') frameworks into $DEST"
-echo "No maccatalyst slice is shipped for this SDK, so there is no Net.Agora.Signaling.Mac"
-echo "project. See README.md."

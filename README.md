@@ -2,7 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/Net.Agora.Video.iOS?label=nuget)](https://www.nuget.org/packages/Net.Agora.Video.iOS)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#packages)
-[![AgoraRtcEngine_iOS 4.7.0](https://img.shields.io/badge/AgoraRtcEngine__iOS-4.7.0-099DFD)](https://cocoapods.org/pods/AgoraRtcEngine_iOS)
+[![AgoraRtcEngine_iOS 4.7.1](https://img.shields.io/badge/AgoraRtcEngine__iOS-4.7.1-099DFD)](https://github.com/AgoraIO/AgoraRtcEngine_iOS)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 .NET for iOS and .NET MAUI bindings for Agora's native iOS SDKs.
@@ -11,9 +11,9 @@ Four products are bound, from `net8.0-ios` through `net10.0-ios`:
 
 | Package | Native pod | Use it when |
 | --- | --- | --- |
-| `Net.Agora.Video.iOS` | [`AgoraRtcEngine_iOS`](https://cocoapods.org/pods/AgoraRtcEngine_iOS) | The app shows or sends video (also carries the full audio surface). |
-| `Net.Agora.Voice.iOS` | [`AgoraAudio_iOS`](https://cocoapods.org/pods/AgoraAudio_iOS) | Audio only — the same engine built without the video pipeline, one fewer framework and a markedly smaller payload. |
-| `Net.Agora.Signaling.iOS` | [`AgoraRtm_iOS`](https://cocoapods.org/pods/AgoraRtm_iOS) + [`AgoraInfra_iOS`](https://cocoapods.org/pods/AgoraInfra_iOS) | Realtime messaging (Signaling / RTM 2.x, its own 2.2.x version line) — coexists with either RTC package **from 2.2.6.3**; earlier versions could stop one loading (see the 2.2.6.3 release note). |
+| `Net.Agora.Video.iOS` | [`AgoraRtcEngine_iOS`](https://github.com/AgoraIO/AgoraRtcEngine_iOS) | The app shows or sends video (also carries the full audio surface). |
+| `Net.Agora.Voice.iOS` | [`AgoraAudio_iOS`](https://github.com/AgoraIO/AgoraAudio_iOS) | Audio only — the same engine built without the video pipeline, one fewer framework and a markedly smaller payload. |
+| `Net.Agora.Signaling.iOS` | [`AgoraRtmKit`](https://github.com/AgoraIO/AgoraRtm_Apple) + [`AgoraInfra_iOS`](https://cocoapods.org/pods/AgoraInfra_iOS) | Realtime messaging (Signaling / RTM 2.x, its own version line) — coexists with either RTC package **from 2.2.6.3**; earlier versions could stop one loading (see the 2.2.6.3 release note). |
 | `Net.Agora.Chat.iOS` | [`Agora_Chat_iOS`](https://cocoapods.org/pods/Agora_Chat_iOS) | Persistent messaging (Chat / IM 1.x, its own version line) — coexists with everything else here. Note the underscores: the `AgoraChat` pod is the abandoned 3.8.x Easemob line, not this SDK. |
 
 Alongside them, twelve `Net.Agora.Extensions.<Name>.iOS` packages carry the RTC SDK's optional

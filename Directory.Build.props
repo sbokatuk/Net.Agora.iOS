@@ -21,24 +21,24 @@
       The fourth component belongs to this repository and advances when the binding changes while
       the native artifact stays put.
     -->
-    <AgoraVideoIosVersion>4.7.0</AgoraVideoIosVersion>
+    <AgoraVideoIosVersion>4.7.1</AgoraVideoIosVersion>
     <AgoraVideoBindingRevision>1</AgoraVideoBindingRevision>
-    <AgoraVoiceIosVersion>4.7.0</AgoraVoiceIosVersion>
+    <AgoraVoiceIosVersion>4.7.1</AgoraVoiceIosVersion>
     <AgoraVoiceBindingRevision>1</AgoraVoiceBindingRevision>
     <!--
       Signaling (RTM) is a different product with its own native version line — 2.2.x, nothing to
       do with the RTC 4.6.x line above. See build/BuildNugets.sh for how releases handle packages
       whose versions do not move together.
     -->
-    <AgoraSignalingIosVersion>2.2.6</AgoraSignalingIosVersion>
-    <AgoraSignalingBindingRevision>4</AgoraSignalingBindingRevision>
+    <AgoraSignalingIosVersion>2.3.1</AgoraSignalingIosVersion>
+    <AgoraSignalingBindingRevision>1</AgoraSignalingBindingRevision>
     <!--
-      The RTM zip bundles its own aosl.framework, at a version that trails the one the RTC pods
+      Earlier RTM zips bundled their own aosl.framework, at a version that trailed the one the RTC pods
       bundle — 1.2.13 against 1.3.16, and the older one does not export aosl_ref_magic, which
       AgoraRtcKit resolves at load. Every package that ships an aosl.framework puts it at the same
       path in the consuming app's bundle, so exactly one copy survives and every product in that
       app has to run against it. When the survivor was Signaling's, the RTC engine could not load
-      at all. The bundled copy is therefore discarded and aosl comes from AgoraInfra_iOS — the
+      at all. The RTM 2.3.1 SwiftPM archive ships its engine separately. We take aosl from AgoraInfra_iOS — the
       pod Chat already takes it from — at 1.3.16, which is the aosl the RTC 4.7.0 pods bundle byte
       for byte, so a Video + Signaling app now genuinely carries one library rather than two that
       merely get along. This pin follows the RTC pods: RTC 4.7.0 imports five symbols 1.3.5 never
