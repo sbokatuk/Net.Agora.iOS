@@ -152,9 +152,9 @@ public partial class MainPage : ContentPage
             owner.Append($"{@event.Publisher}: {text}");
         }
 
-        public override void ConnectionChangedToState(
-            AgoraRtmClientKit rtmKit, string channelName, AgoraRtmClientConnectionState state, nint reason) =>
-            owner.Append($"connection: {state}");
+        public override void DidReceiveLinkStateEvent(
+            AgoraRtmClientKit rtmKit, AgoraRtmLinkStateEvent state) =>
+            owner.Append($"connection: {state.CurrentState}");
 
         public override void TokenPrivilegeWillExpire(AgoraRtmClientKit rtmKit, string? channel) =>
             owner.Append("token expires soon — renew it");

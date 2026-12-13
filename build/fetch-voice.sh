@@ -17,7 +17,7 @@ set -euo pipefail
 # in the sibling Net.Agora.Android repository) are not always the same release — Agora ships the
 # two platforms on independent schedules. Check what is actually published before bumping either
 # pin:
-#   curl -s https://trunk.cocoapods.org/api/v1/pods/AgoraAudio_iOS | python3 -m json.tool
+#   curl -s https://api.github.com/repos/AgoraIO/AgoraAudio_iOS/tags | python3 -m json.tool
 
 cd "$(dirname "$0")"
 
