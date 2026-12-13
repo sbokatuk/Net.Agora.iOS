@@ -20,7 +20,7 @@ set -euo pipefail
 # ships no lockfile: see build/build-fastboard.sh for what that costs when it floats.
 #
 # Check what is published before bumping the pin:
-#   curl -s https://trunk.cocoapods.org/api/v1/pods/Whiteboard | python3 -m json.tool
+#   git ls-remote --tags --refs https://github.com/netless-io/Whiteboard-iOS.git
 
 cd "$(dirname "$0")"
 

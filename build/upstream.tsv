@@ -20,7 +20,7 @@ RTC	Agora RTC (Voice)	github-tag	AgoraVoiceIosVersion	AgoraIO/AgoraAudio_iOS	htt
 Signaling	Agora Signaling (RTM)	github-tag	AgoraSignalingIosVersion	AgoraIO/AgoraRtm_Apple	https://download.agora.io/rtm2/release/AgoraRtmKit.xcframework_{version}.zip
 Chat	Agora Chat	cocoapods	AgoraChatIosVersion	Agora_Chat_iOS	-
 Chat	Agora Chat Infra	cocoapods	AgoraChatInfraIosVersion	AgoraInfra_iOS	-
-Whiteboard	netless Whiteboard	github-tag	AgoraWhiteboardIosVersion	netless-io/Whiteboard-iOS	https://raw.githubusercontent.com/netless-io/Whiteboard-iOS/{version}/Whiteboard.podspec
+Whiteboard	netless Whiteboard	github-tag	AgoraWhiteboardIosVersion	netless-io/Whiteboard-iOS	https://codeload.github.com/netless-io/Whiteboard-iOS/zip/refs/tags/{version}
 # Fastboard is built from source by build/build-fastboard.sh (the pod pulls in dependencies this
 # repository binds separately), so the tag existing upstream is the whole of the signal - there is
 # no archive to confirm.
