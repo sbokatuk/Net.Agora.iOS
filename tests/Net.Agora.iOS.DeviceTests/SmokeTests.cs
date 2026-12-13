@@ -1010,7 +1010,7 @@ public static class SmokeTests
     private sealed class ClientDelegate : AgoraChatClientDelegate
     {
         public override void ConnectionStateDidChange(AgoraChatConnectionState state) =>
-            SmokeTests.Reporter($"delegate: connection {state.CurrentState}");
+            SmokeTests.Reporter($"delegate: connection {state}");
     }
 #elif AGORA_SIGNALING
     /// <summary>
